@@ -1,0 +1,302 @@
+  *,
+  *::before,
+  *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+  }
+
+  body {
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+  }
+
+  #app {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 650ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #inner {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+  }
+
+  #carousel {
+      touch-action: pan-y;
+  }
+
+  #grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.4;
+      background-repeat: repeat;
+      background-size: 200px 200px;
+  }
+
+  #ghost-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-16%);
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(130px, 34vw, 460px);
+      font-weight: 900;
+      color: white;
+      opacity: 1;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      white-space: nowrap;
+  }
+
+  #brand {
+      position: absolute;
+      top: 1.5rem;
+      left: 1rem;
+      z-index: 60;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: white;
+      opacity: 0.9;
+      letter-spacing: 0.18em;
+  }
+
+  #instagram-link {
+      position: absolute;
+      top: 1.15rem;
+      right: 1rem;
+      z-index: 60;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 150ms, background-color 150ms, border-color 150ms;
+  }
+
+  #instagram-link:hover {
+      transform: scale(1.08);
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: white;
+  }
+
+  #instagram-link svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+  }
+
+  .carousel-item {
+      position: absolute;
+      --carousel-duration: 650ms;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: clamp(10px, 1.7vw, 24px);
+      background:
+          radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.18) 38%, transparent 68%),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
+          var(--item-bg);
+      box-shadow:
+          0 34px 80px color-mix(in srgb, var(--item-shadow), black 24%),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.38);
+      transition:
+          transform var(--carousel-duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter var(--carousel-duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity var(--carousel-duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+          left var(--carousel-duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+          height var(--carousel-duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+          bottom var(--carousel-duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform, filter, opacity, left, height, bottom;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      contain: layout paint;
+  }
+
+  .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 50%;
+      border: 6px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 18px 45px rgba(34, 18, 12, 0.24);
+      background-color: var(--item-bg);
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+  }
+
+  @media (max-width: 639px) {
+      #app {
+          transition-duration: 780ms;
+      }
+
+      .carousel-item {
+          padding: 9px;
+      }
+
+      .carousel-item img {
+          border-width: 4px;
+      }
+  }
+
+  #bottom-left {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1rem;
+      z-index: 60;
+      max-width: 320px;
+  }
+
+  #product-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 1rem;
+      color: white;
+      opacity: 0.95;
+      margin-bottom: 0.5rem;
+  }
+
+  #product-desc {
+      font-size: 0.8rem;
+      color: white;
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      display: none;
+  }
+
+  #nav-buttons {
+      display: flex;
+      gap: 0.75rem;
+  }
+
+  .nav-btn {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 150ms, background-color 150ms;
+  }
+
+  .nav-btn:hover {
+      transform: scale(1.08);
+      background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-btn svg {
+      width: 26px;
+      height: 26px;
+      stroke: white;
+      stroke-width: 2.25;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+  }
+
+  #discover {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1rem;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(20px, 4vw, 56px);
+      font-weight: 400;
+      color: white;
+      opacity: 0.95;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 200ms;
+  }
+
+  #discover:hover {
+      opacity: 1;
+  }
+
+  #discover svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      stroke: white;
+      stroke-width: 2.25;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+  }
+
+  @media (min-width: 640px) {
+      #brand {
+          left: 2rem;
+      }
+
+      #instagram-link {
+          top: 1rem;
+          right: 2rem;
+          width: 3rem;
+          height: 3rem;
+      }
+
+      #bottom-left {
+          bottom: 5rem;
+          left: 6rem;
+      }
+
+      #product-title {
+          font-size: 1.375rem;
+          margin-bottom: 0.75rem;
+      }
+
+      #product-desc {
+          display: block;
+      }
+
+      .nav-btn {
+          width: 4rem;
+          height: 4rem;
+      }
+
+      #discover {
+          bottom: 5rem;
+          right: 2.5rem;
+      }
+
+      #discover svg {
+          width: 2rem;
+          height: 2rem;
+      }
+  }
